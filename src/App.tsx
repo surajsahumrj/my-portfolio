@@ -1,7 +1,8 @@
 import {
-  ArrowDown, ArrowUp, ArrowUpRight, Award, Download, Github, GraduationCap,
-  Linkedin, Mail, MapPin, Menu, Moon, Plus, Search, Sun, Trophy, Wrench, X,
+  Award, Github, GraduationCap,
+  Linkedin, Mail, MapPin, Menu, Plus, Trophy, Wrench, X,
 } from 'lucide-react';
+import { Briefcase, PixelIcon } from './components/PixelIcons';
 import { ProjectCard } from './components/ProjectCard';
 import { Contact } from './components/Contact';
 import { Commands } from './components/Commands';
@@ -21,12 +22,12 @@ function Header() {
         </a>
         <div className="controls">
           <button hidden id="launcher" data-dialog="commands" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" type="button">
-            <Search /><span className="sr">Quick actions </span><kbd>Ctrl K</kbd>
+            <PixelIcon name="search" /><span className="sr">Quick actions </span><kbd>Ctrl K</kbd>
           </button>
           <button id="theme" className="icon" type="button" aria-label="Dark mode" aria-pressed="true" hidden>
-            <Sun /><Moon />
+            <PixelIcon name="sun" /><PixelIcon name="moon" />
           </button>
-          <a className="button small" href={resume} download><span>Resume</span><Download /></a>
+          <a className="button small" href={resume} download><span>Resume</span><PixelIcon name="download" /></a>
           <button id="menu" className="icon" type="button" aria-expanded="false" aria-label="Navigation menu" aria-controls="nav" hidden>
             <Menu /><X />
           </button>
@@ -41,19 +42,18 @@ function Header() {
 
 function Hero() {
   return (
-    <section id="hero" className="hero" aria-labelledby="name">
-      <span id="top-edge" aria-hidden="true" />
+    <section id="hero" className="hero wrap" aria-labelledby="name">
       <div className="scene" aria-hidden="true">
         <i /><i /><i /><i />
       </div>
-      <div className="wrap intro">
+      <div className="intro">
         <p className="availability"><span />Open to collaboration</p>
         <h1 id="name">Suraj Sahu<span aria-hidden="true" /></h1>
         <p className="role">Full-stack developer <span>/</span> AI &amp; ML</p>
-        <p className="intro-copy">I build web apps and AI tools with Python and React, from a GitHub search engine to a sports community.</p>
+        <p className="intro-copy">I use Python and React to help developers find code and athletes find teammates.</p>
         <div className="hero-actions">
-          <a href="#projects" className="button solid">View projects <ArrowDown /></a>
-          <a href="#contact" className="button">Get in touch <ArrowUpRight /></a>
+          <a href="#projects" className="button solid">View projects <PixelIcon name="down" /></a>
+          <a href="#contact" className="button">Get in touch <PixelIcon name="external" /></a>
         </div>
         <div className="socials">
           <a href={github} className="icon" aria-label="GitHub"><Github /></a>
@@ -71,7 +71,7 @@ function Projects() {
   return (
     <section id="projects" className="section">
       <div className="project-heading">
-        <h2><svg className="folder" aria-hidden="true" viewBox="0 0 32 26" shapeRendering="crispEdges">
+        <h2><svg className="sprite" aria-hidden="true" viewBox="0 0 32 26" shapeRendering="crispEdges">
           <path fill="#e67543" d="M0 2h2V0h10v2h2v2h14v2h2v16H0z"/>
           <path fill="#fff1cf" d="M4 6h22v10H4z"/>
           <path fill="#ffc37b" d="M0 8h32v10h-2v6H2v-2H0z"/>
@@ -88,7 +88,7 @@ function Projects() {
       <div className="grid">
         {projects.map((project, index) => <ProjectCard key={project.slug} project={project} index={index} />)}
       </div>
-      <a href={`${github}?tab=repositories`} className="more" data-all-only=""><Github /> All repositories <ArrowUpRight /></a>
+      <a href={`${github}?tab=repositories`} className="more" data-all-only=""><Github /> All repositories <PixelIcon name="external" /></a>
     </section>
   );
 }
@@ -97,8 +97,8 @@ function Experience() {
   return (
     <section className="section split" id="experience">
       <div>
-        <h2>Experience<span>.</span></h2>
-        <a id="resume" className="text-link" href={resume} download>Download resume <Download /></a>
+        <h2><Briefcase />Experience</h2>
+        <a id="resume" className="text-link" href={resume} download>Download resume <PixelIcon name="download" /></a>
       </div>
       <ol className="jobs">
         {experience.map(job => (
@@ -119,7 +119,7 @@ function About() {
       <div>
         <div className="about-title">
           <img className="portrait" src="/profile.webp" width="112" height="112" alt="Suraj Sahu" loading="lazy" decoding="async" />
-          <h2>About me<span>.</span></h2>
+          <h2>About me</h2>
         </div>
         <p>I study data science at IIT Madras and software development at the University of Delhi. I’m especially interested in search and natural language processing.</p>
         <p>Outside of code, I spend time behind the camera. I won first prize in the Lens of Change photography competition.</p>
@@ -166,7 +166,7 @@ export default function App() {
       </main>
       <footer className="wrap">
         <span><img src="/mark.svg" alt="" width="28" height="28" />© {new Date().getFullYear()} Suraj Sahu</span>
-        <a href="#hero">Back to top <ArrowUp /></a>
+        <a href="#hero">Back to top <PixelIcon name="up" /></a>
       </footer>
       <Commands navigation={navigation} />
     </>

@@ -60,6 +60,12 @@ export function setupCommands(theme: HTMLButtonElement) {
   });
   search.addEventListener('input', filterCommands);
   palette.addEventListener('keydown', event => {
+    // A populated search field otherwise consumes Escape before the dialog does.
+    if (event.key === 'Escape' && !event.isComposing) {
+      event.preventDefault();
+      palette.close();
+      return;
+    }
     const shown = entries.filter(entry => !entry.hidden);
     if (event.key === 'Enter' && event.target === search) {
       event.preventDefault();

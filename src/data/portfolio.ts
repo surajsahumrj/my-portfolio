@@ -16,7 +16,7 @@ export const projects = [
       ["Reuse results","Redis can serve repeated searches from cache. The search still works when the cache is unavailable."],
     ],
     stack: ['Python', 'FastAPI', 'LangChain'],
-    image: '/project-reporadar.webp',
+    image: { src: '/project-reporadar.webp', width: 900, height: 603 },
     live: 'https://repo-radar.onrender.com/',
   },
   {
@@ -30,7 +30,7 @@ export const projects = [
       ["Connect the team","The React app brings player profiles, sports events and coaching opportunities together. Socket.io delivers messages and notifications as they arrive."],
     ],
     stack: ['React', 'Node.js', 'MongoDB'],
-    image: '/project-skillmatch.webp',
+    image: { src: '/project-skillmatch.webp', width: 900, height: 508 },
     live: 'https://skillmatch-app.vercel.app/',
   },
   {
@@ -44,7 +44,7 @@ export const projects = [
       ["Follow the purchase","Each piece has a product page. Shoppers can add it to their cart and return to their order history to track a purchase."],
     ],
     stack: ['HTML', 'CSS', 'JavaScript'],
-    image: '/project-shajgallery.webp',
+    image: { src: '/project-shajgallery.webp', width: 900, height: 725 },
     live: 'https://theshajgallery.web.app/',
   },
   {
@@ -58,7 +58,7 @@ export const projects = [
       ["Update the feed","Firestore stores each note and sends changes to the JavaScript client so a new post can appear without a refresh."],
     ],
     stack: ['JavaScript', 'Firebase', 'CSS'],
-    image: '/project-echos.webp',
+    image: { src: '/project-echos.webp', width: 900, height: 594 },
     live: 'https://echosofsilence.web.app/',
   },
   {
@@ -72,7 +72,7 @@ export const projects = [
       ["Play a round","Press the right arrow key or tap the screen to shoot. Hit the chickens and eggs, avoid the UFO and try to beat your high score."],
     ],
     stack: ['JavaScript', 'Browser APIs'],
-    image: '/project-emojigame.webp',
+    image: { src: '/project-emojigame.webp', width: 900, height: 483 },
     live: 'https://emoji-url-game.netlify.app/',
   },
 ] as const;

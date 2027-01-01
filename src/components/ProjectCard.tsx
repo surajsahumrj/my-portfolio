@@ -1,11 +1,12 @@
-import { ArrowUpRight, Code2, Github, X } from 'lucide-react';
+import { PixelIcon } from './PixelIcons';
+import { Code2, Github, X } from 'lucide-react';
 import { github, type Project } from '../data/portfolio';
 
 function Links({ project }: { project: Project }) {
   const { name, slug, live } = project;
   return (
     <>
-      <a href={live} target="_blank" rel="noopener noreferrer">Live demo<span className="sr"> of {name}</span> <ArrowUpRight /></a>
+      <a href={live} target="_blank" rel="noopener noreferrer">Live demo<span className="sr"> of {name}</span> <PixelIcon name="external" /></a>
       <a href={`${github}/${slug}`} target="_blank" rel="noopener noreferrer" aria-label={`${name} source on GitHub`}><Github /></a>
     </>
   );
@@ -15,12 +16,12 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
   const { name, slug, category, description, stack, image, live, question, notes } = project;
   return (
     <>
-      <article className="project" data-category={category} data-project={slug}>
+      <article className={index === 0 ? 'project featured' : 'project'} data-category={category} data-project={slug}>
         <a href={live} className="preview" target="_blank" rel="noopener noreferrer"
           aria-label={`Open ${name} demo at ${new URL(live).hostname} in a new tab`}>
           <div className="browser-frame">
             <div className="browser-bar" aria-hidden="true"><i /><i /><i /><span>{new URL(live).hostname}</span></div>
-            <img src={image} alt="" width="900" loading="lazy" decoding="async" />
+            <img {...image} alt="" loading="lazy" decoding="async" />
           </div>
         </a>
         <div className="project-copy">

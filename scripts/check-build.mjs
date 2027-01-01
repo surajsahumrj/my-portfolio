@@ -13,6 +13,11 @@ for (const [, href] of html.matchAll(/\s(?:src|href)="([^"]+)"/g)) {
   if (href.startsWith('/')) assert.ok(statSync(join('dist', href)).isFile(), 'Missing asset ' + href);
 }
 
+for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) {
+  assert.match(tag, /\bwidth="[1-9]\d*"/, 'Missing image width');
+  assert.match(tag, /\bheight="[1-9]\d*"/, 'Missing image height');
+}
+
 const scripts = readdirSync('dist/assets').filter(file => file.endsWith('.js'));
 const bytes = scripts.reduce((total, file) => total + statSync(join('dist/assets', file)).size, 0);
 assert.ok(bytes > 0 && bytes < 16000, 'Check the 16 KB JavaScript budget');

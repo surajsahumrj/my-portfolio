@@ -9,7 +9,7 @@ function syncTheme() {
   const dark = root.dataset.theme !== 'light';
   theme.setAttribute('aria-pressed', String(dark));
   theme.title = dark ? 'Switch to daylight' : 'Switch to dusk';
-  document.querySelector('meta[name="theme-color"]')!.setAttribute('content', dark ? '#080b22' : '#edf6ff');
+  document.querySelector('meta[name="theme-color"]')!.setAttribute('content', dark ? '#090d1e' : '#f8f9ff');
 }
 syncTheme();
 theme.hidden = false;
@@ -64,12 +64,6 @@ if ('IntersectionObserver' in window) {
     sections.forEach(section => observer.observe(section));
     updateLocation();
   }
-  const sentinel = document.getElementById('top-edge')!;
-  const header = document.querySelector('header')!;
-  const topObserver = new IntersectionObserver(([entry]) => {
-    header.classList.toggle('scrolled', !entry.isIntersecting);
-  });
-  topObserver.observe(sentinel);
   observeSections();
   addEventListener('resize', observeSections);
   addEventListener('scrollend', updateLocation);
@@ -91,12 +85,12 @@ options.forEach(option => {
     const category = option.dataset.filter;
     const all = category === 'All';
     options.forEach(button => button.setAttribute('aria-pressed', String(button === option)));
-    let count = 0;
+    const visible = [...projects].filter(project => all || category === project.dataset.category);
+    const count = visible.length;
     projects.forEach(project => {
-      project.hidden = !all && category !== project.dataset.category;
-      if (!project.hidden) count++;
+      project.hidden = !visible.includes(project);
+      project.classList.toggle('featured', count % 2 === 1 && project === visible[0]);
     });
-    document.querySelector('.grid')!.classList.toggle('single', count === 1);
     document.querySelector<HTMLElement>('[data-all-only]')!.hidden = !all;
     document.getElementById('results')!.textContent = `${count} project${count === 1 ? '' : 's'} shown`;
     updateLocation();

@@ -29,12 +29,12 @@ npm run dev
 | `npm test` | Repeat the checks on an existing build. |
 | `npm run preview` | Serve the built site for a local review. |
 
-The checks cover the name heading, unique section IDs, internal anchors, local files, dialog targets and JavaScript size. Each Delhi skyline image must stay under 105,000 bytes on mobile or 170,000 bytes on desktop. They do not test external sites or form delivery.
+The checks cover the name heading, unique section IDs, internal anchors, local files, image dimensions, dialog targets and JavaScript size. Each Delhi skyline image must stay under 105,000 bytes on mobile or 170,000 bytes on desktop. They do not test external sites or form delivery.
 
 ## Update the portfolio
 
-- Edit [portfolio data](src/data/portfolio.ts) for projects, education, experience, skills, certificates and contact links. Project slugs match GitHub repository names. Categories drive the filters.
-- Change the introduction or section markup in [App.tsx](src/App.tsx). Set colours, themes, breakpoints and the local Space Grotesk and Manrope fonts in [index.css](src/index.css).
+- Edit [portfolio data](src/data/portfolio.ts) for projects, education, experience, skills, certificates and contact links. Project slugs match GitHub repository names. Include each screenshot’s original width and height to reserve its space while loading. Categories drive the filters.
+- Change the introduction or section markup in [App.tsx](src/App.tsx). Set colours, themes, breakpoints and the local Jersey 25 and Manrope fonts in [index.css](src/index.css).
 - Keep the downloadable résumé and optimised WebP images in [public/](public/). CSS picks a desktop or mobile skyline for the active day or dusk theme. Source PNGs stay in [originals/](originals/), outside the published directory.
 - For the optional form, set `VITE_WEB3FORMS_ACCESS_KEY` in the Netlify build environment or `.env.local` and rebuild. Vite embeds this public form identifier in the browser bundle. Keep private credentials out of `VITE_*` values. Direct email, LinkedIn and GitHub links work without the form.
 
