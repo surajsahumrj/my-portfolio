@@ -1,10 +1,4 @@
 @font-face {
-  font-family: Manrope;
-  font-weight: 200 800;
-  font-display: swap;
-  src: url('@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') format('woff2');
-}
-@font-face {
   font-family: 'Jersey 25';
   font-weight: 400;
   font-display: swap;
@@ -33,12 +27,12 @@
   --field: #101427;
   --panel: #101426;
   --haze: #090b31a6;
-  --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
   --pixel: 'Jersey 25', 'Jersey fallback', sans-serif;
   --bar: clamp(76px, 5.9vw, 92px);
   --gap: clamp(16px, 4.5vw, 76px);
   color-scheme: dark;
-  font-family: Manrope, 'Segoe UI', sans-serif;
+  font-family: var(--pixel);
+  font-size: 21px;
   background: var(--paper);
   color: var(--ink);
   font-synthesis: none;
@@ -66,8 +60,8 @@
 * { box-sizing: border-box }
 [hidden] { display: none !important }
 body, h1, h2, h3, p, ul, ol, dl, dd { margin: 0 }
-body { line-height: 1.6; font-weight: 500; -webkit-font-smoothing: antialiased }
-button, input, textarea { font: inherit; color: inherit }
+body { line-height: 1.5; font-weight: 400; -webkit-font-smoothing: antialiased }
+button, input, textarea, select, kbd { font: inherit; color: inherit }
 a { color: inherit; text-decoration: none }
 button { cursor: pointer; border: 0; background: none; padding: 0 }
 svg { width: 1.2em; height: 1.2em; stroke-width: 1.85; flex: none }
@@ -83,7 +77,7 @@ img { display: block; max-width: 100% }
   justify-content: center;
   gap: 9px;
   min-height: 44px;
-  font-weight: 700;
+  font-weight: 400;
 }
 /* Two pixel steps at each corner. Resolve the size on each clipped element. */
 .scene, .portrait, .button::before, .button::after {
@@ -124,7 +118,7 @@ h1, h2, h3, .role { text-wrap: balance; line-height: 1.13 }
 h1, h2, .logo { font-family: var(--pixel); font-weight: 400 }
 h2 { font-size: clamp(40px, 4vw, 58px); display: flex; align-items: center; gap: .35em; line-height: 1 }
 .sprite { width: .84em; height: auto }
-h3 { font-size: 23px; letter-spacing: -.035em; font-weight: 760 }
+h3 { font-size: 30px; letter-spacing: 0; font-weight: 400 }
 p, dd, li { color: var(--body) }
 
 /* Equal side tracks keep navigation centered even when controls differ in width. */
@@ -141,7 +135,7 @@ nav a[aria-current]::after { content: ''; background: var(--accent-text); height
 .controls { display: flex; align-items: center; gap: 12px; justify-self: end }
 #launcher { display: inline-flex; gap: 8px; align-items: center; justify-content: center; min-height: 44px; font-size: 20px }
 #theme { font-size: 21px }
-kbd { font: 11px var(--mono); border: 1px solid color-mix(in srgb, currentColor 35%, transparent); padding: 4px 6px; border-radius: 4px }
+kbd { font: 16px var(--pixel); border: 1px solid color-mix(in srgb, currentColor 35%, transparent); padding: 4px 6px; border-radius: 4px }
 #menu, #theme[aria-pressed=false] svg:first-child, #theme[aria-pressed=true] svg:last-child,
 #menu[aria-expanded=false] svg:last-child, #menu[aria-expanded=true] svg:first-child { display: none }
 
@@ -166,16 +160,16 @@ kbd { font: 11px var(--mono); border: 1px solid color-mix(in srgb, currentColor 
 .scene i:nth-child(4) { left: 89%; top: 31%; scale: .75 }
 [data-theme=light] .scene i { display: none }
 .intro { padding: 5.7% var(--inset) 82px }
-.availability { display: flex; align-items: center; gap: 12px; color: var(--ink); font: 14px/1.6 var(--mono) }
+.availability { display: flex; align-items: center; gap: 12px; color: var(--ink); font: 20px/1.4 var(--pixel) }
 .availability span { width: 9px; height: 9px; margin-left: 4px; background: var(--positive); box-shadow: 0 0 0 4px color-mix(in srgb, var(--positive) 19%, transparent) }
 h1 { font-size: min(8.2vw, 129px); line-height: .95; margin: .09em 0 .055em -.026em; text-shadow: 0 .04em #090c2930 }
 h1 span { display: inline-block; background: var(--accent); width: .4em; height: .095em; margin-left: .06em; box-shadow: 0 .04em #090c2930 }
 [data-theme=light] h1 span { background: #ed712c }
-.role { font-size: clamp(21px, 2vw, 31px); color: var(--ink); letter-spacing: -.04em; font-weight: 760 }
+.role { font-size: clamp(26px, 2.55vw, 39px); color: var(--ink); letter-spacing: -.04em; font-weight: 400 }
 .role span { margin: 0 .08em }
 .intro-copy {
   max-width: min(46ch, 46%); margin: min(1.35vw, 22px) 0 min(1.85vw, 29px);
-  font-size: clamp(15px, 1.25vw, 19px); font-weight: 580; line-height: 1.55;
+  font-size: clamp(20px, 1.65vw, 25px); font-weight: 400; line-height: 1.4;
   text-wrap: balance; color: var(--ink);
 }
 .hero-actions, .socials, .location { display: flex; align-items: center }
@@ -185,7 +179,7 @@ h1 span { display: inline-block; background: var(--accent); width: .4em; height:
 [data-theme=light] .hero-actions .button:not(.solid) { --edge: #566083; --face: #f8faff }
 .hero-actions .button:focus-visible, .socials a:focus-visible { outline-color: #fff; box-shadow: 0 0 0 8px #0c1531 }
 .socials { position: absolute; left: var(--inset); bottom: 6.5%; transform: translateY(50%); margin-left: -10px; gap: 6px; color: #fff }
-.location { margin-left: 12px; padding-left: 21px; border-left: 1px solid #ffffff70; gap: 7px; font: 14px var(--mono) }
+.location { margin-left: 12px; padding-left: 21px; border-left: 1px solid #ffffff70; gap: 7px; font: 19px var(--pixel) }
 .location svg { width: 16px; height: 16px }
 .location time:not(:empty)::before { content: '·'; margin-right: 7px }
 
@@ -210,26 +204,26 @@ h1 span { display: inline-block; background: var(--accent); width: .4em; height:
 [data-project=echos-of-silence] { --glow: #aa44b1 }
 [data-project=emoji-url-game] { --glow: #db9937 }
 .browser-frame { box-shadow: 0 10px 26px #03021c47; border-radius: 5px 5px 0 0; overflow: hidden; width: 100%; border: 1px solid #ffffff30 }
-.browser-bar { display: flex; align-items: center; gap: 5px; height: 27px; padding: 0 12px; background: #171a2b; color: #ccd2e5; font: 10px var(--mono) }
+.browser-bar { display: flex; align-items: center; gap: 5px; height: 27px; padding: 0 12px; background: #171a2b; color: #ccd2e5; font: 15px var(--pixel) }
 .browser-bar i { height: 7px; width: 7px; background: #fa8269; border-radius: 1px }
 .browser-bar i:nth-child(2) { background: #ffc578 }
 .browser-bar i:nth-child(3) { background: #6fdcb4 }
-.browser-bar span { margin-inline: auto; padding-right: 30px }
+.browser-bar span { margin-inline: auto; padding-right: 24px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 .preview:focus-visible { outline-offset: -4px }
 .preview img { width: 100%; height: auto }
-.eyebrow { color: var(--subtle); font: 12px/1.5 var(--mono); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 12px }
+.eyebrow { color: var(--subtle); font: 17px/1.35 var(--pixel); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 12px }
 .eyebrow span { color: var(--accent-text) }
 .project h3, .case h3 { font: 400 clamp(34px, 2.8vw, 42px)/1 var(--pixel); letter-spacing: normal; margin-bottom: 12px; color: var(--ink) }
-.project p, .case p { font-size: 15px; line-height: 1.7; margin-bottom: 20px; max-width: 60ch }
+.project p, .case p { font-size: 21px; line-height: 1.45; margin-bottom: 20px; max-width: 60ch }
 .stack, .jobs { list-style: none; padding: 0 }
 .stack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto }
-.stack li { background: var(--muted); padding: 6px 10px; border-radius: 3px; font: 12px/1.35 var(--mono) }
-.project-actions, .contact-links { display: flex; align-items: center; gap: 22px; font-size: 14px }
+.stack li { background: var(--muted); padding: 6px 10px; border-radius: 3px; font: 18px/1.25 var(--pixel) }
+.project-actions, .contact-links { display: flex; align-items: center; gap: 22px; font-size: 19px }
 .project-actions { margin-top: 21px; margin-bottom: -9px; flex-wrap: wrap; gap: 4px 12px }
 .project-actions :is(a, button) { gap: 7px }
 .project-actions button { margin-right: auto; color: var(--accent-text) }
 .project-actions a:last-child { width: 40px; font-size: 18px; color: var(--body) }
-.more { margin: 32px auto 0; display: flex; width: fit-content; font-size: 15px; color: var(--body) }
+.more { margin: 32px auto 0; display: flex; width: fit-content; font-size: 20px; color: var(--body) }
 
 /* Feature the first result whenever a two-column grid would leave a gap. */
 @media (min-width: 741px) {
@@ -252,9 +246,9 @@ h1 span { display: inline-block; background: var(--accent); width: .4em; height:
 .jobs li:first-child { padding-top: 5px }
 .jobs li:last-child { border: none; padding-bottom: 0 }
 .jobs li > div { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; color: var(--ink) }
-.jobs span, .degree small { font: 13px var(--mono); color: var(--subtle) }
-.org { color: var(--accent-text); margin: 6px 0 12px; font-size: 15px; font-weight: 700 }
-.split > div:first-child p, .contact p { margin: 20px 0 0; line-height: 1.75; max-width: 50ch }
+.jobs span, .degree small { font: 19px var(--pixel); color: var(--subtle) }
+.org { color: var(--accent-text); margin: 6px 0 12px; font-size: 21px; font-weight: 400 }
+.split > div:first-child p, .contact p { margin: 20px 0 0; line-height: 1.5; max-width: 50ch }
 summary { display: flex; align-items: center; gap: 14px; min-height: 70px; font: 400 26px/1.2 var(--pixel); cursor: pointer; list-style: none }
 summary::-webkit-details-marker { display: none }
 summary svg:first-child { width: 24px; height: 24px }
@@ -265,28 +259,28 @@ details[open] { padding-bottom: 24px }
 .degree, dl { padding-left: 38px }
 .degree { margin-top: 7px }
 .degree + .degree { margin-top: 24px }
-.degree h3 { font-size: 18px; line-height: 1.4 }
+.degree h3 { font-size: 24px; line-height: 1.3 }
 .degree p { margin-top: 4px }
-dt { font-weight: 700 }
+dt, .note strong { color: var(--ink); font-size: 24px }
 dl div + div { margin-top: 14px }
 details ul { padding-left: 54px }
 details li { margin-top: 8px }
 details a { text-decoration: underline }
 
 /* Contact */
-.contact .email { font-size: clamp(17px, 1.53vw, 21px); letter-spacing: -.02em }
+.contact .email { overflow-wrap: anywhere; font-size: clamp(20px, 1.9vw, 26px); letter-spacing: 0 }
 .contact-links { margin-top: 12px }
 .contact-links a { gap: 7px }
 .contact:has(form[hidden]) { display: block }
 .contact:has(form[hidden]) > div { max-width: 620px }
 form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px }
 .wide { grid-column: 1 / -1 }
-label { font-size: 14px; font-weight: 680 }
-input, textarea { display: block; width: 100%; font-weight: 500; font-size: 16px; border-radius: 5px; background: var(--field); padding: 12px; margin-top: 7px; border: 1px solid var(--border) }
+label { font-size: 20px; font-weight: 400 }
+input, textarea { display: block; width: 100%; font-weight: 400; font-size: 21px; border-radius: 5px; background: var(--field); padding: 12px; margin-top: 7px; border: 1px solid var(--border) }
 textarea { resize: vertical; min-height: 115px }
 button:disabled { cursor: wait; opacity: .65 }
 form p:empty { display: none }
-footer { padding: 20px 0; border-top: 1px solid var(--rule); font-size: 14px; display: flex; justify-content: space-between; align-items: center; color: var(--body) }
+footer { padding: 20px 0; border-top: 1px solid var(--rule); font-size: 19px; display: flex; justify-content: space-between; align-items: center; color: var(--body) }
 
 .about-title, .address, footer span { display: flex; align-items: center; gap: 12px }
 .portrait { clip-path: var(--cut); width: clamp(70px, 7vw, 100px); height: auto; margin-right: 8px }
@@ -295,7 +289,7 @@ footer { padding: 20px 0; border-top: 1px solid var(--rule); font-size: 14px; di
 .jobs li::before { content: ''; position: absolute; top: 39px; left: -39px; width: 9px; height: 9px; background: var(--accent); box-shadow: 0 0 0 5px var(--paper) }
 .jobs li:first-child::before { top: 14px }
 .address { margin: 16px 0 0; flex-wrap: wrap; gap: 3px }
-#copied { display: block; font: 13px/1.6 var(--mono); color: var(--accent-text) }
+#copied { display: block; font: 18px/1.5 var(--pixel); color: var(--accent-text) }
 #copy { color: var(--body); font-size: 15px }
 
 /* Native dialogs handle focus containment, Escape and returning to the trigger. */
@@ -306,7 +300,7 @@ dialog::backdrop { background: #030719bb }
 .dialog-top { display: flex; justify-content: space-between; gap: 12px; align-items: center }
 .dialog-top .close { margin-right: -8px; flex-shrink: 0 }
 .dialog-top h3 { margin: 0 }
-.dialog-body h4 { margin: 18px 0; font: 700 20px/1.35 Manrope, sans-serif; color: var(--accent-text); letter-spacing: -.02em }
+.dialog-body h4 { margin: 18px 0; font: 400 26px/1.25 var(--pixel); color: var(--accent-text); letter-spacing: 0 }
 .note { border-top: 1px solid var(--rule); padding-top: 16px }
 .note p { margin-top: 4px }
 .dialog-body .project-actions { border-top: 1px solid var(--rule); padding-top: 12px }
@@ -317,9 +311,9 @@ dialog::backdrop { background: #030719bb }
 .search-box input:focus-visible { outline: none }
 .search-box:focus-within { border-bottom-color: var(--accent-text) }
 .command-list { max-height: min(52vh,420px); overflow-y: auto; padding: 10px }
-.command-list :is(button,a) { padding: 12px 14px; border-radius: 4px; font-size: 15px; text-align: left; font-weight: 600 }
+.command-list :is(button,a) { padding: 12px 14px; border-radius: 4px; font-size: 21px; text-align: left; font-weight: 400 }
 .command-list :is(button,a):is(:hover,:focus-visible) { background: var(--muted) }
-.command-list span { margin-left: auto; color: var(--subtle); font: 12px var(--mono) }
+.command-list span { margin-left: auto; color: var(--subtle); font: 17px var(--pixel) }
 .command-list svg { color: var(--accent-text) }
 #no-result { padding: 24px 12px }
 
@@ -353,8 +347,8 @@ dialog::backdrop { background: #030719bb }
   :root { --page-width: clamp(1220px, (100svh - var(--bar) - 24px) * 1860 / 846, 1440px) }
   .hero { container-type: inline-size }
   h1 { font-size: 9cqw }
-  .role { font-size: 2.2cqw }
-  .intro-copy { font-size: 1.4cqw }
+  .role { font-size: 2.75cqw }
+  .intro-copy { font-size: 1.8cqw }
 }
 @media (max-width: 1150px) {
   .controls { gap: 6px }
@@ -369,10 +363,10 @@ dialog::backdrop { background: #030719bb }
 }
 @media (max-width: 1030px) {
   .hero { --inset: 5% }
-  .availability, .location { font-size: 13px }
+  .availability, .location { font-size: 18px }
   .scene::before { background: radial-gradient(ellipse 36% 50% at 26% 44%, var(--haze) 50%, transparent) }
   .intro-copy { max-width: 47%; line-height: 1.48 }
-  .project-actions { column-gap: 8px; font-size: 13px }
+  .project-actions { column-gap: 8px; font-size: 18px }
   .controls { gap: 2px }
   nav a { font-size: 19px }
   .split, .contact { grid-template-columns: 38% minmax(0, 1fr); gap: 6% }
@@ -398,12 +392,12 @@ dialog::backdrop { background: #030719bb }
   .location { margin-left: 5px; padding-left: 14px }
   .project-copy { padding: 23px }
   .stack { gap: 6px }
-  .stack li { font-size: 11px }
+  .stack li { font-size: 16px }
   .about-title { flex-direction: column; align-items: start; gap: 20px }
-  .jobs h3 { font-size: 22px }
+  .jobs h3 { font-size: 28px }
   .jobs li > div { flex-direction: column-reverse; align-items: flex-start }
   .address { gap: 0 }
-  .contact .email { font-size: 15px }
+  .contact .email { font-size: 19px }
   .filters button { padding: 0 9px }
 }
 @media (max-width: 740px) {
@@ -423,12 +417,12 @@ dialog::backdrop { background: #030719bb }
   .scene i:nth-child(4) { left: 95%; top: 10% }
   .intro { text-align: center; padding: clamp(30px, 8vw, 46px) 4% calc(var(--art-height) * .98) }
   .availability, .hero-actions, .socials { justify-content: center }
-  .availability { font-size: 12px }
+  .availability { font-size: 18px }
   h1 { font-size: min(17.5vw, 96px); margin: 12px 0 8px }
-  .role { font-size: clamp(17px, 5vw, 26px) }
-  .intro-copy { max-width: min(41ch, 95%); font-size: 15px; line-height: 1.55; margin: 15px auto 22px }
+  .role { font-size: clamp(22px, 6.2vw, 31px) }
+  .intro-copy { max-width: min(41ch, 95%); font-size: 21px; line-height: 1.4; margin: 15px auto 22px }
   .socials { margin: 0; left: 0; right: 0; bottom: clamp(23px, 6.3vw, 36px) }
-  .location { font-size: 12px }
+  .location { font-size: 17px }
   .split, .contact { display: flex; flex-direction: column; gap: 28px }
   .about-title { flex-direction: row; align-items: center; gap: 10px }
   .section, #projects { padding-block: 40px }
@@ -446,8 +440,8 @@ dialog::backdrop { background: #030719bb }
   .jobs li:first-child::before { top: 7px }
   .degree, dl { padding-left: 8px }
   details ul { padding-left: 23px }
-  .contact .email { font-size: 17px }
-  footer { font-size: 13px }
+  .contact .email { font-size: 22px }
+  footer { font-size: 18px }
 }
 @media (max-width: 600px) {
   .controls { gap: 2px }
@@ -462,7 +456,7 @@ dialog::backdrop { background: #030719bb }
   #launcher, #theme { width: 37px; font-size: 18px }
   .button.small svg { display: none }
   .filters button { font-size: 18px; padding: 0 9px }
-  .browser-bar { height: 23px; font-size: 9px }
+  .browser-bar { height: 23px; font-size: 13px }
   .project-actions { column-gap: 6px }
   .socials .icon { width: 40px; font-size: 17px }
 }
@@ -474,12 +468,12 @@ dialog::backdrop { background: #030719bb }
   #launcher, #theme { width: 34px }
   .hero-actions { gap: 6px }
   .hero-actions .button { gap: 5px; font-size: 17px; padding-inline: 10px }
-  .location { margin-left: 0; padding-left: 9px; font-size: 11px; gap: 4px }
+  .location { margin-left: 0; padding-left: 9px; font-size: 15px; gap: 4px }
   .location svg { display: none }
   .filters button { font-size: 17px; padding: 0 6px }
-  .project-actions { font-size: 12px; gap: 3px }
+  .project-actions { font-size: 16px; gap: 3px }
   .project-actions a:last-child { width: 31px }
-  .contact .email { font-size: 16px }
+  .contact .email { font-size: 20px }
   footer span { gap: 5px }
 }
 
@@ -490,9 +484,9 @@ dialog::backdrop { background: #030719bb }
   .hero-actions svg, .logo img { display: none }
   .filters button { padding-inline: 4px; font-size: 16px }
   .project-copy { padding-inline: 14px }
-  .project-actions { font-size: 11px }
+  .project-actions { font-size: 15px }
   .socials .icon { width: 34px }
-  .contact .email { font-size: 15px }
+  .contact .email { font-size: 19px }
 }
 
 /* The tool strip and project icons use the same small pixel grid. */
