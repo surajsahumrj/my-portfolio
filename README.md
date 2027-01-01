@@ -1,32 +1,49 @@
-# Suraj Sahu
+# Suraj Sahu · Developer portfolio
 
-Portfolio for [surajsahumrj.netlify.app](https://surajsahumrj.netlify.app/).
+[Visit the portfolio](https://surajsahumrj.netlify.app/) · [Projects](https://surajsahumrj.netlify.app/#projects) · [GitHub profile](https://github.com/surajsahumrj)
+
+A personal site for my web development and applied AI projects, experience and education. The page arrives as HTML. TypeScript adds a command menu, filters, project notes and an optional contact form.
+
+![Delhi skyline at dusk from the desktop theme](public/delhi-dusk.webp)
+
+## Explore the site
+
+Use **Ctrl + K** (**⌘ + K** on Mac) or select the search icon to jump to a project, switch themes or find contact details. Select **How it works** on a project card to see its implementation notes. Press **Escape** to close a dialog. The [command menu code](src/commands.ts) handles search and keyboard shortcuts.
+
+## How the site stays small
+
+[Vite](vite.config.ts) renders [the React components](src/App.tsx) to static HTML during the build. [The browser script](src/main.ts) attaches events to that markup. The build checks that all JavaScript files in `dist/assets/` total **less than 16,000 bytes**.
 
 ## Local development
 
-Use Node.js 22.12 or newer and npm.
+Use Node.js 22.12 or newer and npm. From the repository root, run the following commands.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Run `npm run build` to type-check the site, create `dist/` and verify the HTML, links, assets and JavaScript size. Run `npm run preview` to inspect the production build. Use `npm test` to repeat the checks against an existing build.
+| Command | Purpose |
+| --- | --- |
+| `npm run build` | Type-check the project, generate `dist/` and run [build checks](scripts/check-build.mjs). |
+| `npm test` | Repeat the checks on an existing build. |
+| `npm run preview` | Serve the built site for a local review. |
 
-## Navigation
+The checks cover the name heading, unique section IDs, internal anchors, local files, dialog targets and JavaScript size. Each Delhi skyline image must stay under 105,000 bytes on mobile or 170,000 bytes on desktop. They do not test external sites or form delivery.
 
-Use Ctrl K (⌘ K on Mac) or the search icon to jump to a project, navigate, switch themes or access contact details. On the project cards, **How it works** opens implementation notes. These and the command menu support keyboard navigation and Escape.
+## Update the portfolio
 
-## Editing
+- Edit [portfolio data](src/data/portfolio.ts) for projects, education, experience, skills, certificates and contact links. Project slugs match GitHub repository names. Categories drive the filters.
+- Change the introduction or section markup in [App.tsx](src/App.tsx). Set colours, themes, breakpoints and the local Space Grotesk and Manrope fonts in [index.css](src/index.css).
+- Keep the downloadable résumé and optimised WebP images in [public/](public/). CSS picks a desktop or mobile skyline for the active day or dusk theme. Source PNGs stay in [originals/](originals/), outside the published directory.
+- For the optional form, set `VITE_WEB3FORMS_ACCESS_KEY` in the Netlify build environment or `.env.local` and rebuild. Vite embeds this public form identifier in the browser bundle. Keep private credentials out of `VITE_*` values. Direct email, LinkedIn and GitHub links work without the form.
 
-- Edit projects, education, experience, skills, certifications and contact URLs in `src/data/portfolio.ts`. Project slugs match repository names. Filters follow the categories in the data.
-- Edit the introduction and section markup in `src/App.tsx`. Vite renders the React components to HTML at build time. Only `src/main.ts` runs in the browser.
-- Update styles, themes and breakpoints in `src/index.css`. Space Grotesk and Manrope are served locally. The two Delhi skyline illustrations have desktop and phone versions. CSS loads just the current scene and size.
-- Keep the downloadable PDF and optimized WebP images in `public/`. Source PNGs in `originals/` stay out of the published directory.
-- To enable the contact form, set `VITE_WEB3FORMS_ACCESS_KEY` in Netlify’s build environment or in a local `.env.local` file and rebuild. Vite embeds this public form identifier in the client bundle. Never use a private credential here. Without the variable, visitors can still use the direct email, LinkedIn and GitHub links.
+## Deploy on Netlify
 
-## Netlify
+[netlify.toml](netlify.toml) sets Node.js 22, `npm run build` and the `dist` publish directory. The intended production source is the `main` branch of `surajsahumrj/my-portfolio`, with the repository root as the base. Manage the repository connection on the existing **surajsahumrj** Netlify project.
 
-Use the existing **surajsahumrj** project with `surajsahumrj/my-portfolio` and production branch `main`. The repository link must be set in Netlify under Continuous deployment. The build settings are checked in as `netlify.toml`. The base directory is the repository root, the build command is `npm run build` and the publish directory is `dist`.
+After deployment, compare the deployed commit with GitHub. Check the mobile menu, theme switch, filters, résumé download and contact links on a phone and a desktop.
 
-After a push, confirm that the production deploy’s commit matches GitHub. Smoke-test navigation, filters, the résumé download and contact links on a small screen and a desktop. Keep local Netlify metadata in the ignored `.netlify/` directory.
+## Version notes
+
+[Package version 2.0.0](package.json) introduces the [pre-rendered portfolio](https://github.com/surajsahumrj/my-portfolio/commit/b81fbc2cf82df0aa976331f5a6507342242abf14), local assets, a smaller browser script and automated checks. The [next design update](https://github.com/surajsahumrj/my-portfolio/commit/d37bec151efe9c524665c1653ef670f2dcbe7329) added the Delhi artwork, keyboard controls and technical notes for each project. Keep local Netlify metadata in the ignored `.netlify/` directory.
