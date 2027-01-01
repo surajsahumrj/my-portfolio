@@ -10,7 +10,7 @@ A personal site for my web development and applied AI projects, experience and e
 
 Use **Ctrl + K** (**⌘ + K** on Mac) or select the search icon to jump to a project, switch themes or find contact details. Select **How it works** on a project card to see its implementation notes. Press **Escape** to close a dialog. The [command menu code](src/commands.ts) handles search and keyboard shortcuts.
 
-Three cats are tucked into the rooftop, desk and postbox scenes. Tap a cat or focus it and press **Enter** to give it a pixel heart. The count lives only on the current page and resets on reload.
+Tap the rooftop cat or focus it and press **Enter** to give it a pixel heart.
 
 ## How the site stays small
 
@@ -31,7 +31,7 @@ npm run dev
 | `npm test` | Repeat the checks on an existing build. |
 | `npm run preview` | Serve the built site for a local review. |
 
-The checks cover the name heading, unique section IDs, internal anchors, local files, image dimensions, dialog targets and JavaScript size. Each Delhi skyline image must stay under 105,000 bytes on mobile or 170,000 bytes on desktop. The desk and postbox illustrations load lazily and must stay under 85,000 and 130,000 bytes respectively. These checks do not test external sites or form delivery.
+The checks cover the name heading, unique section IDs, internal anchors, local files, image dimensions, dialog targets and JavaScript size. Each Delhi skyline image must stay under 105,000 bytes on mobile or 170,000 bytes on desktop. These checks do not test external sites or form delivery.
 
 ## Update the portfolio
 

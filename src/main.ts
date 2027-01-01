@@ -141,18 +141,11 @@ if (accessKey) {
 root.classList.add('enhanced');
 setupCommands(theme);
 
-// The three cats are an optional, page-local Easter egg. No storage or timers.
-const cats = [...document.querySelectorAll<HTMLButtonElement>('.cat')];
-const score = document.getElementById('cat-count')!;
-cats.forEach(cat => {
-  cat.hidden = false;
-  cat.addEventListener('click', () => {
-    cat.setAttribute('aria-pressed', String(cat.getAttribute('aria-pressed') !== 'true'));
-    const total = cats.filter(button => button.getAttribute('aria-pressed') === 'true').length;
-    score.textContent = total === cats.length
-      ? 'All three cats found!'
-      : total ? `${total} of ${cats.length} cats found` : '';
-  });
+// A small, optional interaction for the rooftop cat.
+const cat = document.querySelector<HTMLButtonElement>('.cat')!;
+cat.hidden = false;
+cat.addEventListener('click', () => {
+  cat.setAttribute('aria-pressed', String(cat.getAttribute('aria-pressed') !== 'true'));
 });
 
 const clock = document.querySelector('time')!;

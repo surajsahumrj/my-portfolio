@@ -86,7 +86,7 @@ img { display: block; max-width: 100% }
   font-weight: 700;
 }
 /* Two pixel steps at each corner. Resolve the size on each clipped element. */
-.scene, .portrait, .studio, .postcard, .button::before, .button::after {
+.scene, .portrait, .button::before, .button::after {
   --s: var(--step, 4px);
   --d: calc(2 * var(--s));
   --r: calc(100% - var(--s));
@@ -286,9 +286,8 @@ input, textarea { display: block; width: 100%; font-weight: 500; font-size: 16px
 textarea { resize: vertical; min-height: 115px }
 button:disabled { cursor: wait; opacity: .65 }
 form p:empty { display: none }
-footer { padding: 20px 0; font-size: 14px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; color: var(--body) }
+footer { padding: 20px 0; border-top: 1px solid var(--rule); font-size: 14px; display: flex; justify-content: space-between; align-items: center; color: var(--body) }
 
-footer a { justify-self: end }
 .about-title, .address, footer span { display: flex; align-items: center; gap: 12px }
 .portrait { clip-path: var(--cut); width: clamp(70px, 7vw, 100px); height: auto; margin-right: 8px }
 .jobs { border-left: 1px dashed var(--border); padding-left: 34px }
@@ -512,23 +511,15 @@ dialog::backdrop { background: #030719bb }
 .project-mark { width: .94em; height: .94em }
 .project-actions .pixel { width: 16px; height: 16px }
 
-/* The artwork reserves its own space even while it is still loading. */
-.studio, .postcard { position: relative; clip-path: var(--cut); overflow: hidden; background: var(--muted); --step: 6px }
-.studio { margin-top: 32px; width: 91%; aspect-ratio: 16 / 9 }
-.street { position: relative; aspect-ratio: 3 }
-.street img, .studio img { width: 100%; height: auto }
-.postcard { --step: 7px; margin-bottom: 12px }
 .contact { padding-bottom: clamp(44px, 5vw, 72px) }
 
-/* Align each button with its cat in the artwork. The desktop skyline uses
+/* Align the button with the rooftop cat. The desktop skyline uses
    cover at a minimum height of 396px, cropping the sides on small tablets. */
 .cat {
   position: absolute; min-width: 44px; min-height: 44px; transform: translateX(-50%);
   touch-action: manipulation;
 }
 .hero .cat { left: calc(50% + max(19%, 165px)); top: 66%; width: 6.5%; height: 19% }
-.studio .cat { left: 84%; top: 62%; width: 26%; height: 18% }
-.street .cat { left: 25%; top: 52%; width: 8%; height: 28% }
 .cat svg {
   position: absolute; left: 50%; bottom: calc(100% - 2px); transform: translateX(-50%);
   width: clamp(25px, 2.55vw, 39px); height: auto; filter: drop-shadow(0 2px 0 #140e3444);
@@ -536,8 +527,6 @@ dialog::backdrop { background: #030719bb }
 .cat .heart, .cat[aria-pressed=true] .dots { display: none }
 .cat[aria-pressed=true] .heart { display: block }
 .cat:focus-visible { outline: 2px dashed #fff; outline-offset: 1px; box-shadow: 0 0 0 4px #171339 }
-#cat-count { color: var(--accent-text); font: 400 20px/1 var(--pixel) }
-#cat-count:not(:empty)::before { content: ''; width: 14px; height: 12px; background: #f05464; clip-path: polygon(0 17%,14% 17%,14% 0,43% 0,43% 17%,57% 17%,57% 0,86% 0,86% 17%,100% 17%,100% 50%,86% 50%,86% 67%,71% 67%,71% 84%,57% 84%,57% 100%,43% 100%,43% 84%,29% 84%,29% 67%,14% 67%,14% 50%,0 50%) }
 @keyframes heart-pop {
   0% { transform: translate(-50%, 0) }
   55% { transform: translate(-50%, -7px) scale(1.25) }
@@ -548,22 +537,17 @@ dialog::backdrop { background: #030719bb }
   .cat:hover svg { scale: 1.12; transform-origin: 0 100% }
 }
 @media (max-width: 1030px) {
-  .studio { width: 100%; margin-top: 24px }
   .toolkit li { gap: .3em }
 }
 @media (max-width: 740px) {
   .toolkit { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 22px; padding-block: 25px }
   .toolkit li:nth-child(4)::before { display: none }
-  .studio, .postcard { --step: 4px }
-  .street { width: 150%; margin-left: -10% }
   .hero .cat {
     left: 41%; top: auto; width: 12%;
     bottom: max(46px, var(--art-height) * .16); height: calc(var(--art-height) * .176);
   }
   .cat svg { width: clamp(22px, 6vw, 32px) }
-  footer { display: flex; justify-content: space-between; flex-wrap: wrap }
-  #cat-count { width: 100%; order: -1; justify-content: center }
-  #cat-count:not(:empty) { margin-bottom: 20px }
+  footer { flex-wrap: wrap }
 }
 @media (max-width: 480px), (min-width: 741px) and (max-width: 900px) {
   .toolkit li { flex-direction: column; gap: 7px; font-size: 19px }

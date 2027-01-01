@@ -61,7 +61,7 @@ function Hero() {
           <span className="location"><PixelIcon name="pin" />Delhi, India <time id="clock" /></span>
         </div>
       </div>
-      <Cat place="rooftop" />
+      <Cat />
     </section>
   );
 }
@@ -98,10 +98,6 @@ function Experience() {
     <section className="section split" id="experience">
       <div>
         <h2><Briefcase />Experience</h2>
-        <div className="studio">
-          <img src="/delhi-workspace.webp" alt="" width="1120" height="630" loading="lazy" fetchPriority="low" decoding="async" />
-          <Cat place="desk" />
-        </div>
         <a id="resume" className="text-link" href={resume} download>Download resume <PixelIcon name="download" /></a>
       </div>
       <ol className="jobs">
@@ -167,17 +163,10 @@ export default function App() {
           <Experience />
           <About />
           <Contact />
-          <div className="postcard">
-            <div className="street">
-              <img src="/delhi-postbox.webp" alt="" width="1620" height="540" loading="lazy" fetchPriority="low" decoding="async" />
-              <Cat place="postbox" />
-            </div>
-          </div>
         </div>
       </main>
       <footer className="wrap">
         <span><img src="/mark.svg" alt="" width="28" height="28" />© {new Date().getFullYear()} Suraj Sahu</span>
-        <span id="cat-count" role="status"></span>
         <a href="#hero">Back to top <PixelIcon name="up" /></a>
       </footer>
       <Commands navigation={navigation} />
