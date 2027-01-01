@@ -17,3 +17,15 @@ const scripts = readdirSync('dist/assets').filter(file => file.endsWith('.js'));
 const bytes = scripts.reduce((total, file) => total + statSync(join('dist/assets', file)).size, 0);
 assert.ok(bytes > 0 && bytes < 16000, 'Check the 16 KB JavaScript budget');
 console.log('Static HTML, section links and assets verified. JavaScript: ' + bytes + ' bytes.');
+
+const dialogs = new Set([...html.matchAll(/<dialog\b[^>]*\sid="([^"]+)"/g)].map(m => m[1]));
+for (const [, id] of html.matchAll(/data-dialog="([^"]+)"/g)) {
+  assert.ok(dialogs.has(id), 'Missing dialog ' + id);
+}
+for (const scene of ['dusk', 'day']) {
+  for (const size of ['', '-mobile']) {
+    const file = `dist/delhi-${scene}${size}.webp`;
+    const bytes = statSync(file).size;
+    assert.ok(bytes > 0 && bytes < (size ? 105000 : 170000), 'Check skyline file size: ' + file);
+  }
+}

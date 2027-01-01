@@ -1,23 +1,54 @@
-import { ArrowUpRight, Github } from 'lucide-react';
+import { ArrowUpRight, Code2, Github, X } from 'lucide-react';
 import { github, type Project } from '../data/portfolio';
 
-export function ProjectCard({ project }: { project: Project }) {
-  const { name, slug, category, description, stack, image, live } = project;
+function Links({ project }: { project: Project }) {
+  const { name, slug, live } = project;
   return (
-    <article className="project" data-category={category}>
-      <a href={live} className="preview" data-project={slug} target="_blank" rel="noopener noreferrer"
-        aria-label={`Open ${name} demo in a new tab`}>
-        <img src={image} alt="" width="900" loading="lazy" decoding="async" />
-      </a>
-      <h3>{name}</h3>
-      <p>{description}</p>
-      <ul className="stack" aria-label="Technologies">
-        {stack.map(item => <li key={item}>{item}</li>)}
-      </ul>
-      <div className="project-actions">
-        <a href={live} target="_blank" rel="noopener noreferrer">Live demo<span className="sr"> of {name}</span> <ArrowUpRight /></a>
-        <a href={`${github}/${slug}`} target="_blank" rel="noopener noreferrer"><Github /> Source<span className="sr"> for {name}</span></a>
-      </div>
-    </article>
+    <>
+      <a href={live} target="_blank" rel="noopener noreferrer">Live demo<span className="sr"> of {name}</span> <ArrowUpRight /></a>
+      <a href={`${github}/${slug}`} target="_blank" rel="noopener noreferrer" aria-label={`${name} source on GitHub`}><Github /></a>
+    </>
+  );
+}
+
+export function ProjectCard({ project, index }: { project: Project; index: number }) {
+  const { name, slug, category, description, stack, image, live, question, notes } = project;
+  return (
+    <>
+      <article className="project" data-category={category} data-project={slug}>
+        <a href={live} className="preview" target="_blank" rel="noopener noreferrer"
+          aria-label={`Open ${name} demo at ${new URL(live).hostname} in a new tab`}>
+          <div className="browser-frame">
+            <div className="browser-bar" aria-hidden="true"><i /><i /><i /><span>{new URL(live).hostname}</span></div>
+            <img src={image} alt="" width="900" loading="lazy" decoding="async" />
+          </div>
+        </a>
+        <div className="project-copy">
+          <div className="eyebrow"><span>{String(index + 1).padStart(2, '0')}</span> / {category}</div>
+          <h3>{name}</h3>
+          <p>{description}</p>
+          <ul className="stack" aria-label="Technologies">
+            {stack.map(item => <li key={item}>{item}</li>)}
+          </ul>
+          <div className="project-actions">
+            <button hidden data-dialog={slug} aria-haspopup="dialog" type="button">
+              <Code2 />How it works<span className="sr"> for {name}</span>
+            </button>
+            <Links project={project} />
+          </div>
+        </div>
+      </article>
+      <dialog id={slug} aria-labelledby={slug + '-title'} className="case">
+        <div className="dialog-body">
+          <div className="dialog-top">
+            <h3 id={slug + '-title'}>{name}</h3>
+            <button className="icon close" type="button" aria-label="Close project"><X /></button>
+          </div>
+          <h4>{question}</h4>
+          {notes.map(([title, copy]) => <div className="note" key={title}><strong>{title}</strong><p>{copy}</p></div>)}
+          <div className="project-actions"><Links project={project} /></div>
+        </div>
+      </dialog>
+    </>
   );
 }

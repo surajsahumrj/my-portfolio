@@ -1,17 +1,20 @@
+import { setupCommands } from './commands';
+
 const root = document.documentElement;
 const menu = document.querySelector<HTMLButtonElement>('#menu')!;
 const theme = document.querySelector<HTMLButtonElement>('#theme')!;
 const nav = document.querySelector<HTMLElement>('#nav')!;
 
 function syncTheme() {
-  const dark = root.dataset.theme === 'dark';
+  const dark = root.dataset.theme !== 'light';
   theme.setAttribute('aria-pressed', String(dark));
-  document.querySelector('meta[name="theme-color"]')!.setAttribute('content', dark ? '#171715' : '#faf9f6');
+  theme.title = dark ? 'Switch to daylight' : 'Switch to dusk';
+  document.querySelector('meta[name="theme-color"]')!.setAttribute('content', dark ? '#080b22' : '#edf6ff');
 }
 syncTheme();
 theme.hidden = false;
 theme.addEventListener('click', () => {
-  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  root.dataset.theme = root.dataset.theme !== 'light' ? 'light' : 'dark';
   syncTheme();
   try { localStorage.setItem('portfolio-theme', root.dataset.theme); } catch { /* Optional storage */ }
 });
@@ -61,6 +64,12 @@ if ('IntersectionObserver' in window) {
     sections.forEach(section => observer.observe(section));
     updateLocation();
   }
+  const sentinel = document.getElementById('top-edge')!;
+  const header = document.querySelector('header')!;
+  const topObserver = new IntersectionObserver(([entry]) => {
+    header.classList.toggle('scrolled', !entry.isIntersecting);
+  });
+  topObserver.observe(sentinel);
   observeSections();
   addEventListener('resize', observeSections);
   addEventListener('scrollend', updateLocation);
@@ -87,6 +96,7 @@ options.forEach(option => {
       project.hidden = !all && category !== project.dataset.category;
       if (!project.hidden) count++;
     });
+    document.querySelector('.grid')!.classList.toggle('single', count === 1);
     document.querySelector<HTMLElement>('[data-all-only]')!.hidden = !all;
     document.getElementById('results')!.textContent = `${count} project${count === 1 ? '' : 's'} shown`;
     updateLocation();
@@ -135,3 +145,36 @@ if (accessKey) {
   });
 }
 root.classList.add('enhanced');
+setupCommands(theme);
+
+const clock = document.querySelector('time')!;
+const localTime = new Intl.DateTimeFormat('en-GB', {
+  hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata',
+});
+let tick: number;
+function setTime() {
+  clearTimeout(tick);
+  if (document.hidden) return;
+  clock.textContent = localTime.format(new Date());
+  tick = window.setTimeout(setTime, 60000 - Date.now() % 60000);
+}
+setTime();
+document.addEventListener('visibilitychange', setTime);
+
+const copy = document.querySelector<HTMLButtonElement>('#copy')!;
+const feedback = document.getElementById('copied')!;
+if (navigator.clipboard?.writeText) {
+  copy.hidden = false;
+  let clearMessage: number;
+  copy.addEventListener('click', async () => {
+    const email = document.querySelector<HTMLAnchorElement>('a.email')!;
+    try {
+      await navigator.clipboard.writeText(email.textContent!.trim());
+      feedback.textContent = 'Email copied';
+    } catch {
+      feedback.textContent = 'Select the email address to copy it.';
+    }
+    clearTimeout(clearMessage);
+    clearMessage = window.setTimeout(() => { feedback.textContent = ''; }, 3000);
+  });
+}
