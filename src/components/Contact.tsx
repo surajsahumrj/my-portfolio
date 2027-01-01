@@ -1,5 +1,5 @@
 import { Envelope, PixelIcon } from './PixelIcons';
-import { Copy, Github, Linkedin, Mail, Send } from 'lucide-react';
+import { Copy, Github, Linkedin, Send } from 'lucide-react';
 import { email, github, linkedin } from '../data/portfolio';
 
 export function Contact() {
@@ -8,7 +8,7 @@ export function Contact() {
       <div>
         <h2><Envelope />Get in touch</h2>
         <p>Have a project in mind or a role on your team? I’d love to hear what you’re working on.</p>
-        <div className="address"><a className="email" href={`mailto:${email}`}><Mail /> {email}</a><button type="button" hidden className="icon" id="copy" aria-label="Copy email address"><Copy /></button></div>
+        <div className="address"><a className="email" href={`mailto:${email}`}><PixelIcon name="mail" /> {email}</a><button type="button" hidden className="icon" id="copy" aria-label="Copy email address"><Copy /></button></div>
         <span id="copied" role="status" />
         <div className="contact-links">
           <a href={github}><Github /> GitHub <PixelIcon name="external" /></a>

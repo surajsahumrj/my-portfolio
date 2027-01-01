@@ -34,3 +34,10 @@ for (const scene of ['dusk', 'day']) {
     assert.ok(bytes > 0 && bytes < (size ? 105000 : 170000), 'Check skyline file size: ' + file);
   }
 }
+
+for (const [scene, budget] of [['workspace', 85000], ['postbox', 130000]]) {
+  const file = `delhi-${scene}.webp`;
+  const tag = [...html.matchAll(/<img\b[^>]*>/g)].find(([img]) => img.includes(file));
+  assert.ok(tag && tag[0].includes('loading="lazy"'), 'Load below-the-fold artwork lazily: ' + file);
+  assert.ok(statSync(join('dist', file)).size < budget, 'Check illustration size: ' + file);
+}

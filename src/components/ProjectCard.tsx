@@ -1,5 +1,6 @@
 import { PixelIcon } from './PixelIcons';
-import { Code2, Github, X } from 'lucide-react';
+import { ProjectMark } from './PixelDetails';
+import { Github, X } from 'lucide-react';
 import { github, type Project } from '../data/portfolio';
 
 function Links({ project }: { project: Project }) {
@@ -26,14 +27,14 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
         </a>
         <div className="project-copy">
           <div className="eyebrow"><span>{String(index + 1).padStart(2, '0')}</span> / {category}</div>
-          <h3>{name}</h3>
+          <h3><ProjectMark slug={slug} />{name}</h3>
           <p>{description}</p>
           <ul className="stack" aria-label="Technologies">
             {stack.map(item => <li key={item}>{item}</li>)}
           </ul>
           <div className="project-actions">
             <button hidden data-dialog={slug} aria-haspopup="dialog" type="button">
-              <Code2 />How it works<span className="sr"> for {name}</span>
+              <PixelIcon name="code" />How it works<span className="sr"> for {name}</span>
             </button>
             <Links project={project} />
           </div>

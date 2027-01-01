@@ -1,8 +1,7 @@
-import {
-  Award, Github, GraduationCap,
-  Linkedin, Mail, MapPin, Menu, Plus, Trophy, Wrench, X,
-} from 'lucide-react';
-import { Briefcase, PixelIcon } from './components/PixelIcons';
+import { Github, Linkedin, Menu, Plus, X } from 'lucide-react';
+import { Cat } from './components/Cat';
+import { Toolkit } from './components/PixelDetails';
+import { AboutSymbol, Briefcase, PixelIcon } from './components/PixelIcons';
 import { ProjectCard } from './components/ProjectCard';
 import { Contact } from './components/Contact';
 import { Commands } from './components/Commands';
@@ -58,10 +57,11 @@ function Hero() {
         <div className="socials">
           <a href={github} className="icon" aria-label="GitHub"><Github /></a>
           <a href={linkedin} className="icon" aria-label="LinkedIn"><Linkedin /></a>
-          <a href={`mailto:${email}`} className="icon" aria-label="Email Suraj"><Mail /></a>
-          <span className="location"><MapPin />Delhi, India <time id="clock" /></span>
+          <a href={`mailto:${email}`} className="icon" aria-label="Email Suraj"><PixelIcon name="mail" /></a>
+          <span className="location"><PixelIcon name="pin" />Delhi, India <time id="clock" /></span>
         </div>
       </div>
+      <Cat place="rooftop" />
     </section>
   );
 }
@@ -98,6 +98,10 @@ function Experience() {
     <section className="section split" id="experience">
       <div>
         <h2><Briefcase />Experience</h2>
+        <div className="studio">
+          <img src="/delhi-workspace.webp" alt="" width="1120" height="630" loading="lazy" fetchPriority="low" decoding="async" />
+          <Cat place="desk" />
+        </div>
         <a id="resume" className="text-link" href={resume} download>Download resume <PixelIcon name="download" /></a>
       </div>
       <ol className="jobs">
@@ -126,7 +130,7 @@ function About() {
       </div>
       <div className="details">
         <details open>
-          <summary><GraduationCap /> Education <Plus /></summary>
+          <summary><AboutSymbol name="cap" /> Education <Plus /></summary>
           {education.map(item => (
             <div className="degree" key={item.school}>
               <h3>{item.degree}</h3><p>{item.school}</p><small>{item.years}</small>
@@ -134,15 +138,15 @@ function About() {
           ))}
         </details>
         <details id="skills">
-          <summary><Wrench /> Technical skills <Plus /></summary>
+          <summary><AboutSymbol name="terminal" /> Technical skills <Plus /></summary>
           <dl>{skills.map(([name, items]) => <div key={name}><dt>{name}</dt><dd>{items}</dd></div>)}</dl>
         </details>
         <details id="certifications">
-          <summary><Award /> Certifications <Plus /></summary>
+          <summary><AboutSymbol name="medal" /> Certifications <Plus /></summary>
           <ul>{certifications.map(item => <li key={item}>{item}</li>)}</ul>
         </details>
         <details id="achievements">
-          <summary><Trophy /> Achievements <Plus /></summary>
+          <summary><AboutSymbol name="cup" /> Achievements <Plus /></summary>
           <ul><li>First prize in Lens of Change, a photography competition</li><li>10+ open-source projects on <a href={github}>GitHub</a></li></ul>
         </details>
       </div>
@@ -158,14 +162,22 @@ export default function App() {
       <main id="main">
         <Hero />
         <div className="wrap">
+          <Toolkit />
           <Projects />
           <Experience />
           <About />
           <Contact />
+          <div className="postcard">
+            <div className="street">
+              <img src="/delhi-postbox.webp" alt="" width="1620" height="540" loading="lazy" fetchPriority="low" decoding="async" />
+              <Cat place="postbox" />
+            </div>
+          </div>
         </div>
       </main>
       <footer className="wrap">
         <span><img src="/mark.svg" alt="" width="28" height="28" />© {new Date().getFullYear()} Suraj Sahu</span>
+        <span id="cat-count" role="status"></span>
         <a href="#hero">Back to top <PixelIcon name="up" /></a>
       </footer>
       <Commands navigation={navigation} />

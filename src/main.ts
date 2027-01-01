@@ -141,6 +141,20 @@ if (accessKey) {
 root.classList.add('enhanced');
 setupCommands(theme);
 
+// The three cats are an optional, page-local Easter egg. No storage or timers.
+const cats = [...document.querySelectorAll<HTMLButtonElement>('.cat')];
+const score = document.getElementById('cat-count')!;
+cats.forEach(cat => {
+  cat.hidden = false;
+  cat.addEventListener('click', () => {
+    cat.setAttribute('aria-pressed', String(cat.getAttribute('aria-pressed') !== 'true'));
+    const total = cats.filter(button => button.getAttribute('aria-pressed') === 'true').length;
+    score.textContent = total === cats.length
+      ? 'All three cats found!'
+      : total ? `${total} of ${cats.length} cats found` : '';
+  });
+});
+
 const clock = document.querySelector('time')!;
 const localTime = new Intl.DateTimeFormat('en-GB', {
   hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata',
