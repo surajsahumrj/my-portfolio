@@ -1,0 +1,28 @@
+import { ArrowUpRight, Github, Linkedin, Mail, Send } from 'lucide-react';
+import { email, github, linkedin } from '../data/portfolio';
+
+export function Contact() {
+  return (
+    <section id="contact" className="section contact">
+      <div>
+        <h2>Get in touch<span>.</span></h2>
+        <p>Have a project in mind or a role on your team? I’d love to hear what you’re working on.</p>
+        <a className="email" href={`mailto:${email}`}><Mail /> {email}</a>
+        <div className="contact-links">
+          <a href={github}><Github /> GitHub <ArrowUpRight /></a>
+          <a href={linkedin}><Linkedin /> LinkedIn <ArrowUpRight /></a>
+        </div>
+      </div>
+      <form id="message" hidden>
+        <label>Your name<input required autoComplete="name" name="name" maxLength={120} /></label>
+        <label>Email address<input required autoComplete="email" name="email" type="email" maxLength={254} /></label>
+        <label className="wide">Message<textarea required rows={4} name="message" maxLength={4000} /></label>
+        <input type="checkbox" name="botcheck" hidden tabIndex={-1} autoComplete="off" aria-label="Leave this field blank" />
+        <div className="wide">
+          <button className="button solid" type="submit"><span>Send message</span><Send /></button>
+          <p role="status"></p>
+        </div>
+      </form>
+    </section>
+  );
+}

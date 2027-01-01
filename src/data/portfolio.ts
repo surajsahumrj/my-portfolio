@@ -1,248 +1,103 @@
-export type Project = {
-  title: string;
-  category: "AI" | "Data" | "Creative" | "Product" | "All";
-  status: "Live" | "In progress" | "Research";
-  description: string;
-  features: string[];
-  tech: string[];
-  image: string;
-  live: string;
-  github: string;
-};
+export const email = 'surajsahumrj@gmail.com';
+export const github = 'https://github.com/surajsahumrj';
+export const linkedin = 'https://www.linkedin.com/in/surajsahumrj/';
+export const resume = '/Suraj_Sahu_Resume.pdf';
 
-export const heroStats = [
-  { label: "Projects Shipped", value: "15+" },
-  { label: "AI/ML Internships", value: "3" },
-  { label: "Hackathons / Awards", value: "5+" },
-];
-
-export const education = [
+export const projects = [
   {
-    year: "2023 – 2027",
-    title: "Bachelor of Science — Data Science",
-    org: "Indian Institute of Technology Madras",
-    summary:
-      "Strong analytical and research-oriented learning. Focus on AI, Data Science, and computational thinking.",
+    name: 'Repo Radar',
+    slug: 'repo-radar',
+    category: 'AI / ML',
+    description: 'Describe the code you need in plain English. Repo Radar turns your request into a GitHub search and ranks the results.',
+    stack: ['Python', 'FastAPI', 'LangChain'],
+    image: '/project-reporadar.webp',
+    live: 'https://repo-radar.onrender.com/',
   },
   {
-    year: "2023 – 2027",
-    title: "B.Voc. — Software Development",
-    org: "Delhi University (Ramanujan College)",
-    summary:
-      "Full-stack development, Software engineering, Database systems, Modern web technologies.",
+    name: 'SkillMatch',
+    slug: 'skillmatch-app',
+    category: 'Web apps',
+    description: 'A sports network where athletes can meet coaches, find venues to play at and get noticed by recruiters.',
+    stack: ['React', 'Node.js', 'MongoDB'],
+    image: '/project-skillmatch.webp',
+    live: 'https://skillmatch-app.vercel.app/',
   },
-];
+  {
+    name: 'The Shaj Gallery',
+    slug: 'the-shaj-gallery',
+    category: 'Web apps',
+    description: 'An online gallery where artists and photographers can exhibit their work and connect with collectors.',
+    stack: ['HTML', 'CSS', 'JavaScript'],
+    image: '/project-shajgallery.webp',
+    live: 'https://theshajgallery.web.app/',
+  },
+  {
+    name: 'Echos of Silence',
+    slug: 'echos-of-silence',
+    category: 'Web apps',
+    description: 'A space to share a thought without putting your name on it. New notes appear in a live feed.',
+    stack: ['JavaScript', 'Firebase', 'CSS'],
+    image: '/project-echos.webp',
+    live: 'https://echosofsilence.web.app/',
+  },
+  {
+    name: 'Emoji URL Game',
+    slug: 'emoji-url-game',
+    category: 'Experiments',
+    description: 'A keyboard arcade game that turns the browser address bar into a moving playfield made of emoji.',
+    stack: ['JavaScript', 'Browser APIs'],
+    image: '/project-emojigame.webp',
+    live: 'https://emoji-url-game.netlify.app/',
+  },
+] as const;
+
+export type Project = (typeof projects)[number];
 
 export const experience = [
   {
-    year: "2026",
-    title: "AI/ML Intern",
-    org: "Edunet Foundation",
-    summary:
-      "Practical AI/ML implementation, problem-solving, and model development.",
+    year: '2026',
+    role: 'AI/ML Intern',
+    org: 'Edunet Foundation',
+    summary: 'Developed machine learning models and worked on deploying them as part of an application.',
   },
   {
-    year: "2025–2026",
-    title: "AI/ML Intern",
-    org: "Infosys Springboard",
-    summary:
-      "SkillGapAI project: Resume and job-post analysis, AI-driven skill gap evaluation, and intelligent recommendation systems.",
+    year: '2025 – 2026',
+    role: 'AI/ML Intern',
+    org: 'Infosys Springboard',
+    summary: 'Built SkillGapAI to compare a résumé with a job description and recommend skills to learn.',
   },
   {
-    year: "2025",
-    title: "Machine Learning Intern",
-    org: "Suvidha Foundation",
-    summary:
-      "NLP & NLG research projects. Developed AI/ML/DL-based solutions with a focus on research-oriented development.",
+    year: '2025',
+    role: 'Machine Learning Intern',
+    org: 'Suvidha Foundation',
+    summary: 'Researched how machine learning and deep learning models process and generate text.',
   },
   {
-    year: "2023–2024",
-    title: "Campus Ambassador",
-    org: "Rendezvous IIT Delhi",
-    summary:
-      "Student engagement, branding & outreach, networking, and communication.",
+    year: '2023 – 2024',
+    role: 'Campus Ambassador',
+    org: 'Rendezvous, IIT Delhi',
+    summary: 'Led student outreach and promoted the festival on campus.',
   },
 ];
 
-export const projects: Project[] = [
-  {
-    title: "Repo Radar",
-    category: "AI",
-    status: "Live",
-    description:
-      "An intelligent GitHub repository search system that converts natural language into optimized search queries and ranks repositories intelligently.",
-    features: [
-      "AI-powered search optimization",
-      "Smart repository ranking",
-      "Structured API responses",
-    ],
-    tech: ["FastAPI", "LangChain", "LLMs", "AI Search"],
-    image: "/project-reporadar.png",
-    live: "https://repo-radar.onrender.com/",
-    github: "https://github.com/surajsahumrj/repo-radar",
-  },
-  {
-    title: "SkillMatch App",
-    category: "Product",
-    status: "Live",
-    description:
-      "A modern sports networking platform connecting athletes, coaches, venues, and recruiters.",
-    features: [
-      "Real-time networking",
-      "Venue booking",
-      "Recruitment dashboard",
-    ],
-    tech: ["React.js", "Node.js", "MongoDB", "Tailwind CSS"],
-    image: "/project-skillmatch.png",
-    live: "https://skillmatch-app.vercel.app/",
-    github: "https://github.com/surajsahumrj/skillmatch-app",
-  },
-  {
-    title: "Echos of Silence",
-    category: "Creative",
-    status: "Live",
-    description:
-      "A minimalist anonymous platform designed for emotional expression and private thought sharing.",
-    features: ["Anonymous posting", "Minimalist UI", "Real-time updates"],
-    tech: ["HTML", "CSS", "JavaScript", "Firebase"],
-    image: "/project-echos.png",
-    live: "https://echosofsilence.web.app/",
-    github: "https://github.com/surajsahumrj/echos-of-silence",
-  },
-  {
-    title: "The Shaj Gallery",
-    category: "Creative",
-    status: "Live",
-    description:
-      "A futuristic online art marketplace and photography community platform.",
-    features: ["Art portfolios", "Photography galleries", "Community features"],
-    tech: ["HTML", "CSS", "JavaScript"],
-    image: "/project-shajgallery.png",
-    live: "https://theshajgallery.web.app",
-    github: "https://github.com/surajsahumrj/the-shaj-gallery",
-  },
-  {
-    title: "Emoji URL Game",
-    category: "Product",
-    status: "Research",
-    description:
-      "An experimental, creative URL-bar based emoji game inspired by arcade mechanics.",
-    features: ["URL bar manipulation", "Arcade mechanics", "Zero-dependency"],
-    tech: ["Vanilla JavaScript", "Browser APIs"],
-    image: "/project-emojigame.png",
-    live: "https://emoji-url-game.netlify.app/",
-    github: "https://github.com/surajsahumrj/emoji-url-game",
-  },
+export const education = [
+  { degree: 'B.S. in Data Science', school: 'IIT Madras', years: '2023 – 2027' },
+  { degree: 'B.Voc. in Software Development', school: 'Ramanujan College, University of Delhi', years: '2023 – 2027' },
 ];
 
-export const skillGroups = [
-  {
-    title: "AI / Machine Learning",
-    items: [
-      "Machine Learning",
-      "Artificial Intelligence (AI)",
-      "Large Language Models (LLMs)",
-      "Natural Language Processing (NLP)",
-      "AI Agents",
-      "Data Science",
-      "Data Analysis",
-      "Data Visualization",
-      "Statistical Analysis",
-      "Computational Intelligence",
-    ],
-  },
-  {
-    title: "Programming Languages",
-    items: ["Python", "JavaScript", "Java", "PHP", "HTML5", "CSS3", "JSON"],
-  },
-  {
-    title: "Frontend Development",
-    items: ["React.js", "Bootstrap", "Tailwind CSS", "jQuery"],
-  },
-  {
-    title: "Backend Development",
-    items: ["Node.js", "FastAPI", "Firebase"],
-  },
-  {
-    title: "Databases",
-    items: ["MongoDB", "MySQL", "Database Management Systems (DBMS)"],
-  },
-  {
-    title: "Data Analytics & Visualization",
-    items: ["Tableau", "Statistics", "Mathematics", "Data Visualization"],
-  },
-  {
-    title: "Tools & Technologies",
-    items: [
-      "Git & GitHub",
-      "n8n",
-      "Operating Systems",
-      "Computer Networking",
-      "Blockchain",
-    ],
-  },
-  {
-    title: "Core Computer Science",
-    items: [
-      "Data Structures",
-      "Algorithms",
-      "Algorithm Design",
-      "Software Development",
-      "Full-Stack Development",
-    ],
-  },
-  {
-    title: "Professional Skills",
-    items: [
-      "Problem Solving",
-      "Leadership",
-      "Communication",
-      "Project Management",
-    ],
-  },
+export const skills = [
+  ['Languages', 'Python, JavaScript, Java, PHP, HTML, CSS'],
+  ['Web development', 'React, Tailwind CSS, Bootstrap, Node.js, FastAPI, jQuery'],
+  ['AI & data', 'Machine learning, NLP, LLMs, AI agents, statistical analysis, Tableau'],
+  ['Databases & tools', 'MongoDB, MySQL, Firebase, Git, GitHub, n8n'],
+  ['Computer science', 'Data structures, algorithms, networking, operating systems'],
 ];
 
 export const certifications = [
-  { label: "AI/ML", value: "Oracle AI Foundations Associate" },
-  { label: "AI Automation", value: "AI Agents using n8n" },
-  { label: "Data Visualization", value: "Tata – Data Visualisation" },
-  {
-    label: "Data Analytics",
-    value: "Accenture North America – Data Analytics and Visualization",
-  },
-  { label: "Development", value: "Infosys Python Foundation Certification" },
-  {
-    label: "Data Analytics",
-    value: "Deloitte Australia – Data Analytics Job Simulation",
-  },
-];
-
-export const achievements = [
-  { label: "Photography", value: "1st Prize Lens Of Change" },
-  { label: "Open-source Projects", value: "10+" },
-  { label: "Tech Community", value: "Active Contributor" },
-];
-
-export const resumePoints = [
-  "Data Science student at IIT Madras with a strong analytical and research-oriented foundation.",
-  "Software Development student at Delhi University specializing in full-stack and modern web technologies.",
-  "Passionate about building impactful AI/ML systems and futuristic digital solutions.",
-];
-
-export const contactLinks = [
-  {
-    label: "Email",
-    value: "surajsahumrj@gmail.com",
-    href: "mailto:surajsahumrj@gmail.com",
-  },
-  {
-    label: "GitHub",
-    value: "github.com/surajsahumrj",
-    href: "https://github.com/surajsahumrj",
-  },
-  {
-    label: "LinkedIn",
-    value: "linkedin.com/in/surajsahumrj",
-    href: "https://www.linkedin.com/in/surajsahumrj/",
-  },
+  'Oracle AI Foundations Associate',
+  'AI Agents using n8n',
+  'Tata – Data Visualisation',
+  'Accenture North America – Data Analytics and Visualization',
+  'Infosys Python Foundation Certification',
+  'Deloitte Australia – Data Analytics Job Simulation',
 ];
